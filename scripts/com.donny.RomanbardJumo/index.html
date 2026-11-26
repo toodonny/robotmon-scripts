@@ -1,0 +1,141 @@
+<html>
+  <head>
+    <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+
+    <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/3.3.7/css/bootstrap.min.css">
+    <link rel="stylesheet" href="style.css">
+
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/1.9.1/jquery.min.js"></script>
+    <script src="https://maxcdn.bootstrapcdn.com/bootstrap/3.3.7/js/bootstrap.min.js"></script>
+
+    <script>
+      // 1. 基本參數設定（未來換新遊戲只要改這 3 行）
+      var APP_TITLE = "Crush Them All (官方:1.7.380)";
+      var VERSION = 0.700;
+      var PLAY_XY = { x: 0, y: 0 }; // 按下播放後懸浮球停靠座標
+
+      // 2. 將你原本的 var settings = [ ... ]; 貼在這裡
+      var settings = [
+        // --- 請從你的 index.html.bak 複製 var settings = [ ... ]; 到這裡 ---
+        [
+          {
+            key: 'strg', 
+            title: "☆★☆★☆==============Notes==============☆★☆★☆",
+            title_zh_TW: "☆★☆★☆==============注意事項==============☆★☆★☆",
+          },
+          {
+            title: "Language setting / 語言設定",
+            title_zh_TW: "Language setting / 語言設定",
+            buttons: [
+              { title: "En", onclick: "saveLocale('en-US')" },
+              { title: "中文", onclick: "saveLocale('zh-TW')" }
+            ],
+          }
+        ],
+        [
+          {
+            key: 'title1',
+            title: "☆★☆★☆==============核心掛機設定==============☆★☆★☆",
+            title_zh_TW: "☆★☆★☆==============核心掛機設定==============☆★☆★☆",
+          },
+          {
+            key: 'rebirthDay',
+            title: "Rebirth DAY (100~9999)",
+            title_zh_TW: "目標重生關卡 DAY",
+            default: 6181,
+            step: 50,
+            max: 9999,
+            min: 100,
+          },
+          {
+            key: 'tapGodMod',
+            title: "Tap Mode (1:No God, 2:Tap God)",
+            title_zh_TW: "點擊模式 (1:不點山神, 2:點山神)",
+            default: 2,
+            step: 1,
+            max: 2,
+            min: 1,
+          },
+          {
+            key: 'tapGodADMod',
+            title: "God Reward (1:Direct, 2:Watch AD)",
+            title_zh_TW: "山神獎勵 (1:直接領, 2:看廣告)",
+            default: 2,
+            step: 1,
+            max: 2,
+            min: 1,
+          },
+          {
+            key: 'bufferCakeChk',
+            title: "Cake Production x2 AD",
+            title_zh_TW: "糖餅生產 x2 廣告增益",
+            default: true,
+          },
+          {
+            key: 'bufferAttackChk',
+            title: "Waiter Attack x2 AD",
+            title_zh_TW: "夥計攻擊 x2 廣告增益",
+            default: true,
+          },
+          {
+            key: 'underGroundSW',
+            title: "Auto Dungeon",
+            title_zh_TW: "地下城自動打",
+            default: true,
+          },
+          {
+            key: 'getExplorationSW',
+            title: "Auto Exploration S-Rank",
+            title_zh_TW: "刷探索 S 級",
+            default: true,
+          }
+        ]
+      ];
+
+    </script>
+
+    <!-- 3. 引入核心引擎（必須放在 settings 宣告之後） -->
+    <script src="ui_core.js"></script>
+  </head>
+
+  <body>
+    <br /><br /><br /><br /><br />
+    <nav class="navbar navbar-custom" role="navigation">
+      <a id="version" class="navbar-brand"></a>
+    </nav>
+
+    <!-- 頂部雙排快捷選單 -->
+    <div id="top-bar">
+      <div id="menu">
+        <tr>
+          <td>&nbsp;&nbsp;&nbsp;</td>
+          <td><button id="button_1" class="small blue button">英雄</button></td><td>｜</td>
+          <td><button id="button_2" class="small blue button">村莊</button></td><td>｜</td>
+          <td><button id="button_3" class="small blue button">輪迴</button></td><td>｜</td>
+          <td><button id="button_4" class="small blue button">地城</button></td><td>｜</td>
+          <td><button id="button_5" class="small blue button">遠征</button></td><td>｜</td>
+          <td><button id="button_6" class="small blue button">競技</button></td><td>&nbsp;&nbsp;||&nbsp;</td>
+          <td><button id="button_11" class="small red button">遠征物品</button></td><td>&nbsp;&nbsp;||&nbsp;</td>
+          <td><button id="button_14" class="small button">注意事項</button></td>
+        </tr>
+        <br />
+        <tr>
+          <td>&nbsp;&nbsp;&nbsp;</td>
+          <td><button id="button_7" class="small green button">勛章幫助</button></td><td>｜</td>
+          <td><button id="button_8" class="small green button">公會BOSS</button></td><td>｜</td>
+          <td><button id="button_9" class="small green button">點寶刷關</button></td><td>｜</td>
+          <td><button id="button_10" class="small green button">其它設定</button></td><td>&nbsp;&nbsp;||&nbsp;</td>
+          <td><button id="button_12" class="small red button">勛章英雄</button></td><td>&nbsp;&nbsp;||&nbsp;</td>
+          <td><button id="button_13" class="small button">更新日誌</button></td>
+        </tr>
+      </div>
+    </div>
+
+    <div class="container">
+      <div id="settings"></div>
+      <button id="goToTop" class="btn btn-plus">Go Top</button>
+    </div>
+
+    <!-- 下方圖鑑表格與更新日誌（請從 index.html.bak 複製 <div class='container'>... 貼在這裡） -->
+  </body>
+</html>

@@ -1096,7 +1096,7 @@ function waitAD(timer, speedx2) {   // 看廣告判斷機制
 				}
 				rbm.releaseScreenshot();
 
-				if (Img != undefined || stoptime1 > 88 || i > 45) {
+				if (Img != undefined || stoptime1 > 88 || i > 50) {
 					rbm.log('stoptime1 > 88 || i > 45');
 					tapFor(670, 84, 1, 30, 100, 4500);
 
@@ -1161,7 +1161,7 @@ function waitAD(timer, speedx2) {   // 看廣告判斷機制
 						var n0 = 0;
 						if (j >= 10){n0 = '';}
 						var filename = 'AD_XX_0' + n0 + j + '.png';
-						var Img = rbm.findImage(filename, 0.995);
+						var Img = rbm.findImage(filename, 0.985);
 						// rbm.log(i, j, filename, Img);
 						if (Img != undefined) {break;}
 					}
@@ -4503,7 +4503,7 @@ function setFirstsetting() {
 	actdgticksSw       =  6;  //2倍地牢活動開始前，提前留票數
 
 	materialX2Sw  =    5;   //材料x2，指定屬性【0:關閉 1:水  2:火  3:木  4:光  5:暗】 NO UI
-	materX2TickSw =    0;   //材料x2 保留票
+	materX2TickSw =    6;   //材料x2 保留票
 
 	spdongeonSw   =    0;   //活動boss，9:雪怪，8:豬怪，7:龍怪
 	spdstageSw    =   40;   //開始打活動boss關卡
@@ -4623,40 +4623,7 @@ function test(cycle){
 			console.log('============================================================================')
 			console.log('n = ', n, ', CRA 腳本開始', stage)
 
-			// rbm.keepScreenshotPartial( 110, 590, 440, 1170);  //boss選單圖示範圍  屬性圖示
-			// var targetImg2 = rbm.findImage('materialBoss/materialBoss4_0' + n + '.png', 0.90);
-			// rbm.log('materialBoss/materialBoss4_0' + n + '.png', targetImg2);
-			// rbm.releaseScreenshot();
 
-			// if (targetImg2 != undefined) {
-				
-			// 	rbm.keepScreenshotPartial( targetImg2.x + 330, targetImg2.y - 54, targetImg2.x + 480, targetImg2.y + 40 + 0);  //boss選單圖示範圍
-			// 	var targetImg7 = rbm.findImage('enterbossroom.png', 0.90);
-			// 	rbm.log('enterbossroom.png', targetImg7);
-			// 	rbm.releaseScreenshot();
-				
-			// 	if (targetImg7 != undefined && targetImg7.score >= 0.90) {
-			// 		console.log('tap enterbossroom.png');
-			// 		// tapFor(targetImg7.x, targetImg7.y, 1, 60, 300);
-			// 	}
-			// }
-
-			// var test1 = recoNum(2);
-			// console.log('test1:', test1);
-
-			var adListQ = Object.keys(adActivity.info).length - 1;
-			for (var k = 0; k <= adListQ; k++) {
-				// console.log(k, adListQ, adActivity.info[k].activityName);
-				
-				var currApp = rbm.currentApp();
-				if (currApp.activityName == adActivity.info[k].activityName){
-					activityStaut = k;
-					rbm.log('NOW_APP:', k, currApp)
-					break;
-				}
-	
-				if (k == adListQ) {rbm.log('NEW_ad_app:', currApp);}
-			}
 
 			while(config.isRunning) {main();}
 

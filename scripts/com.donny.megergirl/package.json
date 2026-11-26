@@ -1,0 +1,16 @@
+{
+  "name": "robotmon-vscode",
+  "displayName": "Robotmon VSCode",
+  "publisher": "your-name",
+  "version": "0.0.1",
+  "engines": {
+    "vscode": "^1.50.0"
+  },
+  "main": "./index.js",
+  "description": "Robotmon 腳本 VSCode 擴充套件",
+  "categories": ["Other"],
+  "contributes": {},
+  "activationEvents": ["*"],
+  "scripts": {},
+  "dependencies": {}
+}
