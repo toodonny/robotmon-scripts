@@ -1295,7 +1295,7 @@ function setFirstsetting() {  //預設值設定 - 變數值相關
 	underGroundSW = 1;        //地下城自動打開關
 	getExplorationSW = 1;     //刷探索S級
 
-	rebirthDay = 6211;        //重生日設定
+	rebirthDay = 6221;        //重生日設定
 	tapGodMod = 2;            //點擊模式 1:不點山神  2:點山神
 	tapGodADMod = 2;          //山神獎勵 1:直接領取  2:看廣告獲取
 }
