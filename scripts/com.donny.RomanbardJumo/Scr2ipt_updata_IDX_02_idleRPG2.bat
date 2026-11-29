@@ -1,4 +1,6 @@
 @echo off
+chcp 65001 >nul
+
 set "ADB=.\bin\adb.exe"
 
 :: 自動偵測目前系統背景執行中的 adb.exe 或 nox_adb.exe 路徑

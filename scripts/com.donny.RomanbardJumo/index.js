@@ -89,7 +89,7 @@ function recoNum(choiceF) {        //各項數字辨識
 function waitTimer(waitTime) {   //等待時間
 	if (!config.isRunning) return false;
 
-	for (var i = 1; i <= waitTime; i++) {
+	for (var i = 0; i <= waitTime; i++) {
 		sleep(1000);
 		console.log('waitTimer :', i, 'sec');
 	}
@@ -118,13 +118,14 @@ function watchADget(t) {     //觀看廣告獲得獎勵 t:主要秒數
 				if (appObj.packageName === config.PackangName && 
 					appObj.activityName.indexOf('UnityPlayerActivity') !== -1) {
 					
-					if (useReturn) {
+					if (useReturn(1)) {
 						console.log('【精準成功】確定已突破廣告、安全重返遊戲大廳畫面！');
 						sleep(1500); 
 						return true;
 
 					}else {
-						keycode('BACK', 200); sleep(200);
+						// keycode('BACK', 200); sleep(200);
+						debugFC();
 					}
 
 				}
@@ -348,6 +349,15 @@ function afterRebirth() {
 	if (!afterRebirthSW) {return false;}
 	console.log('afterRebirth : 執行重生後升級!');
 
+	if (afterRebirthSW) {
+		afterDoCount++;
+		console.log('afterDoCount = ', afterDoCount);
+		if (afterDoCount <= 10){
+			sleep(500);
+			return false;
+		}
+	}
+
 	productCake(1);
 	sleep(150);
 
@@ -367,6 +377,7 @@ function afterRebirth() {
 	sleep(150);
 
 	afterRebirthSW = 0;  //重生後升級開關
+	afterDoCount = 0;
 }
 
 function tapGetCake(mod) {    //mod: 1:不點山神  2:點山神
@@ -1143,7 +1154,7 @@ var pageStrategies = {
         pkg: 'com.android.chrome', // 包名在遊戲內
         act: 'org.chromium.chrome.browser.firstrun.FirstRunActivity',
         action: function() {
-            console.log('偵測到 chrome browser 登入畫面！');
+            console.log('偵測到穿山甲 (Pangle) 全螢幕廣告！');
             sleep(1200); // 給桌面 1.2 秒的緩衝反應時間
             keycode('BACK', 300); sleep(500);
             keycode('BACK', 300); sleep(500);
@@ -1221,7 +1232,7 @@ function autoCheckAndHandlePage() {
 
 				var chkPointColor1 = '1297FF';
 				var chkPointColor2 = 'F7CC4A';
-    			for (var k = 1; i < 90; i++) {
+    			for (var k = 1; k < 90; k++) {
 					var posChk1 = checkPointColor(0, 1276, 5, chkPointColor1);
 					var posChk2 = checkPointColor(0,   25, 5, chkPointColor2);
 					if (!posChk1 && !posChk2) {break;}
@@ -1280,6 +1291,7 @@ function setFirstTimer() {   //預設值設定 - 時間相關
 	countADTimes = 0;
 	bufferCakeChk = 1;
 	bufferAttackChk = 1;
+	afterDoCount = 0;
 
 
 	// 1. 變數放在函式外面（設為 0 代表第一次呼叫會直接執行）
@@ -1295,7 +1307,7 @@ function setFirstsetting() {  //預設值設定 - 變數值相關
 	underGroundSW = 1;        //地下城自動打開關
 	getExplorationSW = 1;     //刷探索S級
 
-	rebirthDay = 6221;        //重生日設定
+	rebirthDay = 6421;        //重生日設定
 	tapGodMod = 2;            //點擊模式 1:不點山神  2:點山神
 	tapGodADMod = 2;          //山神獎勵 1:直接領取  2:看廣告獲取
 }
@@ -1362,21 +1374,3 @@ function start(settingString) {
 
 	while(config.isRunning) { main(); }
 }
-
-
-// //[17:06:03.818] 【目前最上層應用包名】packageName: com.android.chrome
-// [17:06:03.818] 【目前最上層活動頁面】activityName: com.google.android.apps.chrome.IntentDispatcher
-
-// [08:31:52.934] 【目前最上層應用包名】packageName: com.android.chrome
-// [08:31:52.934] 【目前最上層活動頁面】activityName: org.chromium.chrome.browser.firstrun.FirstRunActivity
-
-// [08:42:28.151] 【目前最上層應用包名】packageName: com.Romanbard.Jumo
-// [08:42:28.151] 【目前最上層活動頁面】activityName: com.google.android.gms.ads.AdActivity
-
-// [15:08:39.033] 【目前最上層應用包名】packageName: com.Romanbard.Jumo
-// [15:08:39.033] 【目前最上層活動頁面】activityName: com.bytedance.sdk.openadsdk.activity.single.TTRewardExpressVideoActivity
-
-// [06:13:13.634] 【目前最上層應用包名】packageName: com.Romanbard.Jumo
-// [06:13:13.634] 【目前最上層活動頁面】activityName: com.bytedance.sdk.openadsdk.activity.single.TTRewardVideoActivity
-
-// adb shell appops set com.android.settings TOAST_WINDOW ignore
