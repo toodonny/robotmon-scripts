@@ -492,7 +492,8 @@ function getStoreReward() {
 			console.log('購買翡翠!');
 			tapFor(610, 620, 1, 60, 100, 800);
 			DIY_swipe(665, 1010, 665, 480, 20, 50, 300, 1);
-			DIY_swipe(665, 1010, 665, 480, 20, 50, 1500, 1);
+			DIY_swipe(665, 1010, 665, 480, 20, 50, 300, 1);
+			DIY_swipe(665, 1010, 665, 480, 20, 50, 1000, 1);
 
 			var posChk1_1_1 = checkPointColor( 70, 450, 20, checkColor1);
 			if (posChk1_1_1) {

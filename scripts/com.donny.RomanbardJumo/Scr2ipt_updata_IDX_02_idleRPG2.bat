@@ -13,6 +13,7 @@ echo 目前使用的 ADB 路徑: "%ADB%"
 "%ADB%" -s emulator-5554 shell rm -r /sdcard/Download/Robotmon/scripts/com.donny.RomanbardJumo/images
 "%ADB%" -s emulator-5554 shell rm -r /sdcard/Download/Robotmon/scripts/com.donny.RomanbardJumo/*.*
 "%ADB%" -s emulator-5554 shell rm -r /sdcard/Download/Robotmon/scripts/com.donny.RomanbardJumo/ggscript
+"%ADB%" -s emulator-5554 shell rm -r /sdcard/Download/Robotmon/scripts/com.donny.RomanbardJumo/vendor 2>nul
 
 "%ADB%" -s emulator-5554 push .\images /sdcard/Download/Robotmon/scripts/com.donny.RomanbardJumo/images
 "%ADB%" -s emulator-5554 push .\lib /sdcard/Download/Robotmon/scripts/com.donny.RomanbardJumo/lib
@@ -21,6 +22,8 @@ echo 目前使用的 ADB 路徑: "%ADB%"
 "%ADB%" -s emulator-5554 push .\index.html /sdcard/Download/Robotmon/scripts/com.donny.RomanbardJumo/
 "%ADB%" -s emulator-5554 push .\style.css /sdcard/Download/Robotmon/scripts/com.donny.RomanbardJumo/
 "%ADB%" -s emulator-5554 push .\ui_core.js /sdcard/Download/Robotmon/scripts/com.donny.RomanbardJumo/
+"%ADB%" -s emulator-5554 push .\vendor /sdcard/Download/Robotmon/scripts/com.donny.RomanbardJumo/vendor
+
 "%ADB%" -s emulator-5554 shell rm -r /sdcard/Download/Robotmon/scripts/com.donny.RomanbardJumo/index.zip
 
 pause

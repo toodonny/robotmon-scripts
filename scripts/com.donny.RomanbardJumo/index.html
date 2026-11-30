@@ -2,16 +2,23 @@
   <head>
     <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
 
-    <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/3.3.7/css/bootstrap.min.css">
+    <!-- <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/3.3.7/css/bootstrap.min.css">
     <link rel="stylesheet" href="style.css">
 
     <script src="https://ajax.googleapis.com/ajax/libs/jquery/1.9.1/jquery.min.js"></script>
-    <script src="https://maxcdn.bootstrapcdn.com/bootstrap/3.3.7/js/bootstrap.min.js"></script>
+    <script src="https://maxcdn.bootstrapcdn.com/bootstrap/3.3.7/js/bootstrap.min.js"></script> -->
+
+    <link rel="stylesheet" href="vendor/bootstrap.min.css">
+    <link rel="stylesheet" href="style.css">
+
+    <script src="vendor/jquery.min.js"></script>
+    <script src="vendor/bootstrap.min.js"></script>
+   
 
     <script>
       // 1. 基本參數設定（未來換新遊戲只要改這 3 行）
-      var APP_TITLE = "Crush Them All (官方:1.7.380)";
-      var VERSION = 0.700;
+      var APP_TITLE = "Romanbard Jumo";
+      var VERSION = 0.100;
       var PLAY_XY = { x: 0, y: 0 }; // 按下播放後懸浮球停靠座標
 
       // 2. 將你原本的 var settings = [ ... ]; 貼在這裡
@@ -42,7 +49,7 @@
             key: 'rebirthDay',
             title: "Rebirth DAY (100~9999)",
             title_zh_TW: "目標重生關卡 DAY",
-            default: 6201,
+            default: 6401,
             step: 10,
             max: 9999,
             min: 100,
