@@ -102,16 +102,18 @@ function watchADget(t) {     //觀看廣告獲得獎勵 t:主要秒數
 	for (var i = 1; i <= t; i++) {
 		if (!config.isRunning) return false;
 
-		noADPlay();
-
 		sleep(1000);
 		console.log('觀看廣告 WaitTime：', i, 'sec');
 
 		// 檢查是否回到遊戲
 		if (i >= 3) {
+
+			noADPlay();
+
 			var appObj = donnycurrentApp(); 
 			if (appObj && appObj.packageName) {
-				// console.log('【系統檢查】目前最上層應用：' + appObj.packageName + ' | 頁面：' + appObj.activityName);
+				// console.log('【系統檢查】目前最上層應用：' + appObj.packageName);
+				// console.log('【系統檢查】目前最上層頁面：' + appObj.activityName);
 				
 				// 【核心修正】：同時比對包名與大廳的 Activity 名稱！
 				// 只有包名相同，且活動頁面正是大廳（UnityPlayerActivity）時，才算「真正重回遊戲大廳」
@@ -119,7 +121,7 @@ function watchADget(t) {     //觀看廣告獲得獎勵 t:主要秒數
 					appObj.activityName.indexOf('UnityPlayerActivity') !== -1) {
 					
 					if (useReturn(1)) {
-						console.log('【精準成功】確定已突破廣告、安全重返遊戲大廳畫面！');
+						console.log('回到遊戲畫面！');
 						sleep(1500); 
 						return true;
 
@@ -146,7 +148,7 @@ function tapX100Max(ts, delay) {    //點擊X100最大值 ts:次數
 	tapFor(625, 600, ts, 50, 100, delay);
 }
 
-function tapUpDownList(arrt, delay, sp) {   //分享功能點擊 1:向上 2:向下 3:向左 4:向右
+function tapUpDownList(arrt, delay, sp) {   //長短選單 1:長選單 2:短選單
 	if (!config.isRunning) return false;
 
 	if (arrt == 1) {
@@ -255,11 +257,11 @@ function productCake(mode) {     //mode 1:rebrith 1st ; 2:upgrade 2nd
 		arrayTapList(165, 410, 1, 1, 1);  //cake1:165,710 ; cake2:165,320 ; waiter1:165,390 ; waiter2:165,310
 		arrayTapList(165, 1090, 1, 5, 1);  //cake1:165,710 ; cake2:165,320 ; waiter1:165,390 ; waiter2:165,310
 	} else if (mode == 2) {
-		arrayTapList(165, 410, 2, 1, 1);  //cake1:165,710 ; cake2:165,320 ; waiter1:165,390 ; waiter2:165,310
+		arrayTapList(165, 410, 3, 1, 1);  //cake1:165,710 ; cake2:165,320 ; waiter1:165,390 ; waiter2:165,310
 		arrayTapList(165, 320, 0, 1, 1);  //cake1:165,710 ; cake2:165,320 ; waiter1:165,390 ; waiter2:165,310
 	}
 
-	tapUpDownList(2, 600, 0);     //向下
+	tapUpDownList(2, 600, 0);   //向下
 	tapX100Max(4, 600); 		//點擊X100最大值 4次
 
 }
@@ -279,7 +281,7 @@ function waiterUpgrade(mode) {  //mode 1:rebrith 1st ; 2:upgrade 2nd
 		arrayTapList(165, 400, 0, 1, 1);  //cake1:165,710 ; cake2:165,320 ; waiter1:165,390 ; waiter2:165,310
 		arrayTapList(165, 1070, 1, 4, 1);  //cake1:165,710 ; cake2:165,320 ; waiter1:165,390 ; waiter2:165,310
 	} else if (mode == 2) {
-		arrayTapList(165, 400, 2, 1, 1);  //cake1:165,710 ; cake2:165,320 ; waiter1:165,390 ; waiter2:165,310
+		arrayTapList(165, 400, 3, 1, 1);  //cake1:165,710 ; cake2:165,320 ; waiter1:165,390 ; waiter2:165,310
 		arrayTapList(165, 310, 0, 1, 1);  //cake1:165,710 ; cake2:165,320 ; waiter1:165,390 ; waiter2:165,310
 	}
 
@@ -324,20 +326,17 @@ function rebirthUpgrade(reDay) {
 		tapFor(465, 1030, 1, 50, 100, 800);
 		tapFor(490, 820, 2, 50, 100, 800);
 
-		waitTimer(5);  //等待5秒
+		waitTimer(3);  //等待5秒
 
 		watchADget(120);  //觀看廣告獲得獎勵 120秒
 
 		tapFor(460, 1240, 6, 50, 120, 1500);
 		tapFor(360, 1110, 6, 50, 120, 1500);
 
-
-
-
 		afterRebirthSW = 1;  //重生後升級開關
 
 	}else {
-		console.log(DAY, '<', reDay, '不執行重生升級!');
+		// console.log(DAY, '<', reDay, '不執行重生升級!');
 	}
 
 	lastRebirthTime = Date.now();
@@ -347,12 +346,12 @@ function afterRebirth() {
 	if (!config.isRunning) {return false;}
 	if (!useReturn(1)) return false;
 	if (!afterRebirthSW) {return false;}
-	console.log('afterRebirth : 執行重生後升級!');
+	console.log('afterRebirth：執行重生後升級!', ', afterDoCount：', afterDoCount);
 
 	if (afterRebirthSW) {
 		afterDoCount++;
-		console.log('afterDoCount = ', afterDoCount);
-		if (afterDoCount <= 10){
+		// console.log('afterDoCount = ', afterDoCount);
+		if (afterDoCount <= 8){
 			sleep(500);
 			return false;
 		}
@@ -378,6 +377,49 @@ function afterRebirth() {
 
 	afterRebirthSW = 0;  //重生後升級開關
 	afterDoCount = 0;
+}
+
+function upgradeToBirth() {
+	if (!config.isRunning) return false;
+	if (!useReturn(1)) return false;
+	if (afterDoCount <= 8) return false;
+	if (Date.now() - lastToUpgradeTime < 60000) { return false; }   // 重覆執行需間隔60秒以上
+	console.log('upgradeToBirth : 執行升級到重生!');
+	
+	var cokeUpMaxDay = 4300;
+	var cokeUpMinDay = 5700;
+	if (DAY > cokeUpMaxDay && DAY < cokeUpMinDay) {
+		console.log(cokeUpMaxDay, '<', DAY, '<', cokeUpMinDay, ', 糖餅升級到重生!');
+		mainMenuChoice(1);
+		sleep(100);
+
+		DIY_swipe( 360, 1120, 360, 580, 20, 50, 300, 1);
+		DIY_swipe( 360, 1120, 360, 580, 20, 50, 300, 1);
+
+		tapFor(184, 1076, 4, 50, 50, 100);
+		tapFor(548,  919, 4, 50, 50, 1000);
+	}
+
+	var waiterUpMaxDay = cokeUpMinDay;
+	var waiterUpMinDay = 9100;
+	if (DAY > waiterUpMaxDay && DAY < waiterUpMinDay) {
+		console.log(waiterUpMaxDay, '<', DAY, '<', waiterUpMinDay, ', 夥計升級到重生!');
+		mainMenuChoice(2);
+		sleep(100);
+
+		DIY_swipe( 360, 1120, 360, 580, 20, 50, 300, 1);
+		DIY_swipe( 360, 1120, 360, 580, 20, 50, 300, 1);
+
+		tapFor(550, 1050, 4, 50, 50, 100);
+		tapFor(190, 1050, 4, 50, 50, 100);
+		tapFor(550, 900, 4, 50, 50, 100);
+		tapFor(190, 900, 4, 50, 50, 100);
+		tapFor(550, 750, 4, 50, 50, 100);
+		tapFor(190, 750, 4, 50, 50, 1000);
+		
+	}
+
+	lastToUpgradeTime = Date.now();
 }
 
 function tapGetCake(mod) {    //mod: 1:不點山神  2:點山神
@@ -418,7 +460,7 @@ function tapGodWatchAD(mod) {    //mod: 山神獎勵 1:直接領取  2:看廣告
 		var tapY = 960;
 	}else {return false;}
 
-	console.log('tapX:', tapX, ', tapY:', tapY);
+	// console.log('tapX:', tapX, ', tapY:', tapY);
 	var ADcheckColor1 = "5B8AD1";
 	var ADcheckColor2 = "DA3979";
 
@@ -427,51 +469,12 @@ function tapGodWatchAD(mod) {    //mod: 山神獎勵 1:直接領取  2:看廣告
 	if (posChk1 && posChk2) {
 		tapFor(tapX, tapY, 2, 50, 100, 1000);
 		if (mod == 2) {
+			console.log('觀看廣告獲得山神獎勵!');
 			watchADget(80);
+		}else if (mod == 1) {
+			console.log('直接領取山神獎勵!');
 		}
 	}
-}
-
-function upgradeToBirth() {
-	if (!config.isRunning) return false;
-	if (!useReturn(1)) return false;
-	if (Date.now() - lastToUpgradeTime < 60000) { return false; }   // 重覆執行需間隔60秒以上
-	console.log('upgradeToBirth : 執行升級到重生!');
-	
-	var cokeUpMaxDay = 4300;
-	var cokeUpMinDay = 5700;
-	if (DAY > cokeUpMaxDay && DAY < cokeUpMinDay) {
-		console.log(cokeUpMaxDay, '<', DAY, '<', cokeUpMinDay, ', 糖餅升級到重生!');
-		mainMenuChoice(1);
-		sleep(100);
-
-		DIY_swipe( 360, 1120, 360, 580, 20, 50, 300, 1);
-		DIY_swipe( 360, 1120, 360, 580, 20, 50, 300, 1);
-
-		tapFor(184, 1076, 4, 50, 50, 100);
-		tapFor(548,  919, 4, 50, 50, 1000);
-	}
-
-	var waiterUpMaxDay = cokeUpMinDay;
-	var waiterUpMinDay = 9100;
-	if (DAY > waiterUpMaxDay && DAY < waiterUpMinDay) {
-		console.log(waiterUpMaxDay, '<', DAY, '<', waiterUpMinDay, ', 夥計升級到重生!');
-		mainMenuChoice(2);
-		sleep(100);
-
-		DIY_swipe( 360, 1120, 360, 580, 20, 50, 300, 1);
-		DIY_swipe( 360, 1120, 360, 580, 20, 50, 300, 1);
-
-		tapFor(550, 1050, 4, 50, 50, 100);
-		tapFor(190, 1050, 4, 50, 50, 100);
-		tapFor(550, 900, 4, 50, 50, 100);
-		tapFor(190, 900, 4, 50, 50, 100);
-		tapFor(550, 750, 4, 50, 50, 100);
-		tapFor(190, 750, 4, 50, 50, 1000);
-		
-	}
-
-	lastToUpgradeTime = Date.now();
 }
 
 function getStoreReward() {
@@ -567,8 +570,7 @@ function getCakeAttcakBuffer() {
 
 function noADPlay() {
 	if (!config.isRunning) return false;
-	console.log('檢查無廣告可看!!');
-
+	// console.log('檢查無廣告可看!!');
 
 	var targetPoints = [
 		{ x: 433, y: 801, color: "FFE192" },
@@ -1206,7 +1208,8 @@ function autoCheckAndHandlePage() {
     var appObj = donnycurrentApp();
     if (!appObj || !appObj.packageName) return false;
     // 【核心修正】：一取得狀態，立刻把目前最上層的 App 詳細資料清清楚楚印出來！
-    console.log('【雷達追蹤】當前最上層 App 包名：' + appObj.packageName + ' | 頁面：' + appObj.activityName);
+    console.log('Top App pkg：' + appObj.packageName);
+    console.log('Top App act：' + appObj.activityName);
     
     // 2. 將物件的「所有鍵名 (Keys)」轉成陣列，以便使用你最信任的 for 迴圈進行迭代
     var strategyKeys = Object.keys(pageStrategies);
@@ -1221,7 +1224,7 @@ function autoCheckAndHandlePage() {
             
             // 5. 比對活動頁面 (Activity) 是否包含指定特徵（使用 indexOf 進行安全模糊比對）
             if (appObj.activityName.indexOf(strategy.act) !== -1) {
-                console.log('【自動比對成功】確定命中對照表規則：[' + key + ']');
+                console.log('【比對成功】符合對照表：[' + key + ']');
                 
 				//確認在廣告畫面等待時間
 				if (i > 0) {

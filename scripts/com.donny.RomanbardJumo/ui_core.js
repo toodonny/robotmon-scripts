@@ -192,11 +192,11 @@ $(function() {
 // Robotmon 播放/暫停按鈕事件
 function onEvent(eventType) {
   if (eventType == 'OnPlayClick') {
-    var startCommand = genStartCommand(settings);
-    JavaScriptInterface.runScript(startCommand);
+    var cmd = 'execute("echo 0 > /sdcard/rm_manual_stop.txt"); ' + genStartCommand(settings);
+    JavaScriptInterface.runScript(cmd);
     var pos = (typeof PLAY_XY !== "undefined") ? PLAY_XY : { x: 0, y: 112 };
     JavaScriptInterface.setXY(pos.x, pos.y);
   } else if (eventType == 'OnPauseClick') {
-    JavaScriptInterface.runScript('stop();');
+    JavaScriptInterface.runScript('execute("echo 1 > /sdcard/rm_manual_stop.txt"); stop();');
   }
 }
