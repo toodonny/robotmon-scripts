@@ -351,7 +351,7 @@ function afterRebirth() {
 	if (afterRebirthSW) {
 		afterDoCount++;
 		// console.log('afterDoCount = ', afterDoCount);
-		if (afterDoCount <= 8){
+		if (afterDoCount <= 5){
 			sleep(500);
 			return false;
 		}
@@ -382,12 +382,12 @@ function afterRebirth() {
 function upgradeToBirth() {
 	if (!config.isRunning) return false;
 	if (!useReturn(1)) return false;
-	if (afterDoCount <= 8) return false;
+	if (afterDoCount <= 5) return false;
 	if (Date.now() - lastToUpgradeTime < 60000) { return false; }   // 重覆執行需間隔60秒以上
 	console.log('upgradeToBirth : 執行升級到重生!');
 	
 	var cokeUpMaxDay = 4300;
-	var cokeUpMinDay = 5700;
+	var cokeUpMinDay = 6300;
 	if (DAY > cokeUpMaxDay && DAY < cokeUpMinDay) {
 		console.log(cokeUpMaxDay, '<', DAY, '<', cokeUpMinDay, ', 糖餅升級到重生!');
 		mainMenuChoice(1);
@@ -593,6 +593,29 @@ function noADPlay() {
 		console.log("4點顏色比對成功, 點選無廣告可看！");
 		tapFor(360, 780, 5, 50, 200, 1000);
 	}
+}
+
+function checkStageStuck() {
+	if (!config.isRunning) return false;
+	if (afterRebirthSW == 1) return false; // 已經在補升排隊中就不重複觸發
+	if (DAY <= 0) return false;            // 排除畫面被特效擋住讀成 -1 的干擾
+
+	// 1. 若關卡有正常往前推進（排除單次OCR誤判暴增超過500關）
+	if (DAY > maxStageDay && (maxStageDay === 0 || (DAY - maxStageDay) < 500)) {
+		maxStageDay = DAY;
+		lastDayProgressTime = Date.now();
+		return false;
+	}
+
+	// 2. 若最高關卡停留在原地超過 3 分鐘 (180,000 毫秒)，判定為升級未完成或卡關
+	if ((Date.now() - lastDayProgressTime) >= 180000) {
+		console.log('【異常偵測】最高關卡停留在 DAY ' + maxStageDay + ' 已達 3 分鐘，觸發 afterRebirthSW = 1 進行補升！');
+		afterRebirthSW = 1;
+		afterDoCount = 6;                 // 直接跳過前 5 次等待，本輪立刻執行升級
+		lastDayProgressTime = Date.now(); // 重置計時，若 3 分鐘後仍卡住可再次觸發
+		return true;
+	}
+	return false;
 }
 
 function debugFC() {
@@ -913,6 +936,8 @@ function main() {       //主流程
 
 	DAY = recoNum(2);
 	console.log('DAY :', DAY, ', reDAY：', rebirthDay);
+	
+	checkStageStuck();
 
 	getStoreReward();
 	rebirthUpgrade(rebirthDay);
@@ -1301,6 +1326,9 @@ function setFirstTimer() {   //預設值設定 - 時間相關
 	// 1. 變數放在函式外面（設為 0 代表第一次呼叫會直接執行）
 	lastBufferTime = 0; 
 	INTERVAL_2_MIN = 2 * 60 * 1000; // 120,000 毫秒
+
+	maxStageDay = 0;                  // 記錄本輪最高推進關卡
+	lastDayProgressTime = Date.now(); // 記錄最後一次關卡往前推進的時間
 
 }
 
