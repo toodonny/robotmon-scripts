@@ -182,7 +182,7 @@ function arrayTapList(x1, y1, sp, ts, mode) {  //cake1:165,700 ; cake2:165,320 ;
 		for (var i = 0; i < 6; i++){
 			for (var j = 0; j < 2; j++){
 				if (!config.isRunning) return false;
-				if (!useReturn(1)) return false;
+				// if (!useReturn(1)) return false;
 
 				var posX = intX + j * disX;
 				var posY = intY + i * disY;
@@ -334,6 +334,8 @@ function rebirthUpgrade(reDay) {
 		tapFor(360, 1110, 6, 50, 120, 1500);
 
 		afterRebirthSW = 1;  //重生後升級開關
+		maxStageDay = 0; 
+		lastDayProgressTime = Date.now();
 
 	}else {
 		// console.log(DAY, '<', reDay, '不執行重生升級!');
@@ -382,7 +384,6 @@ function afterRebirth() {
 function upgradeToBirth() {
 	if (!config.isRunning) return false;
 	if (!useReturn(1)) return false;
-	if (afterDoCount <= 5) return false;
 	if (Date.now() - lastToUpgradeTime < 60000) { return false; }   // 重覆執行需間隔60秒以上
 	console.log('upgradeToBirth : 執行升級到重生!');
 	
@@ -551,8 +552,12 @@ function getCakeAttcakBuffer() {
 
 		tapFor(item.x, 460, 2, 50, 100, 800);
 		if (!checkPointColor(470, 500, 10, COLOR_AD)) continue;
-
 		console.log(item.label + ' AD增益！！');
+
+		var getRewardColorChk = checkPointColor(510, 1210, 10, COLOR_AD);
+		if (getRewardColorChk) {
+			tapFor(600, 1210, 3, 50, 100, 200);		
+		}
 
 		if (checkPointColor(560, 760, 10, COLOR_AD)) {
 			console.log(item.label + ' AD增，達目標！！');
@@ -1325,7 +1330,7 @@ function setFirstTimer() {   //預設值設定 - 時間相關
 
 	// 1. 變數放在函式外面（設為 0 代表第一次呼叫會直接執行）
 	lastBufferTime = 0; 
-	INTERVAL_2_MIN = 2 * 60 * 1000; // 120,000 毫秒
+	INTERVAL_2_MIN = 1 * 60 * 1000; // 120,000 毫秒
 
 	maxStageDay = 0;                  // 記錄本輪最高推進關卡
 	lastDayProgressTime = Date.now(); // 記錄最後一次關卡往前推進的時間

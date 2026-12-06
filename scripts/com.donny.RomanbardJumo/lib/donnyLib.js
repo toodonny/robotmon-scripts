@@ -65,7 +65,7 @@ function CheckImageTap2(intX, intY, finX, finY, Siml, ImageName1, ImageName2, Ta
 function DIY_swipe(intx, inty, finax, finay, moveD, pushtime, sleeptime, mode) {  //mode: 0:not tap up  1:tap up
 	if (!config.isRunning) return false;
 
-	console.log('DIY_swipe')
+	// console.log('DIY_swipe')
 	var MoveXD = (finax - intx) / moveD
 	var MoveYD = (finay - inty) / moveD
 
