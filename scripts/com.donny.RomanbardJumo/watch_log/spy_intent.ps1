@@ -1,4 +1,4 @@
-[Console]::OutputEncoding = [System.Text.Encoding]::UTF8
+﻿[Console]::OutputEncoding = [System.Text.Encoding]::UTF8
 $OutputEncoding = [System.Text.Encoding]::UTF8
 
 # 自動抓取模擬器背景執行中的 adb.exe
@@ -15,4 +15,5 @@ Write-Host "監聽中（按 Ctrl+C 結束）..." -ForegroundColor Gray
 Write-Host "==========================================================" -ForegroundColor Cyan
 
 # 專門監聽 Android 系統啟動頁面 (START u0) 與 Robotmon 內部傳遞的參數
-& $adb -s $device logcat -v brief | Select-String -Pattern "START u0.*robotmon|com\.r2studio\.robotmon.*(script|path|intent|Activity)"
+# 將第 18 行替換成這行，放寬搜尋條件
+& $adb -s $device logcat -v brief | Select-String -Pattern "robotmon|RomanbardJumo|index\.html|startScript"
