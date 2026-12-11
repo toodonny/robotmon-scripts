@@ -353,7 +353,7 @@ function afterRebirth() {
 	if (afterRebirthSW) {
 		afterDoCount++;
 		// console.log('afterDoCount = ', afterDoCount);
-		if (afterDoCount <= 5){
+		if (afterDoCount <= 3){
 			sleep(500);
 			return false;
 		}

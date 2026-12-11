@@ -21,11 +21,11 @@ Start-Sleep -Milliseconds 500
 
 Write-Host "[2/5] Bringing Robotmon App to foreground..." -ForegroundColor Cyan
 & $adb -s $device shell am start -n "$pkgName/.MainActivity" | Out-Null
-Start-Sleep -Seconds 2
+Start-Sleep -Seconds 5
 
 Write-Host "[3/5] Launching FloatingWidgetService ($scriptName)..." -ForegroundColor Yellow
 & $adb -s $device shell "su -c 'am startservice -n $pkgName/.FloatingWidgetService --es file_path $scriptPath --es script_name $scriptName'" | Out-Null
-Start-Sleep -Seconds 1
+Start-Sleep -Seconds 2
 
 Write-Host "[4/5] Returning to Home screen..." -ForegroundColor Cyan
 & $adb -s $device shell input keyevent 3
