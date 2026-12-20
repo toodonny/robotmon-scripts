@@ -1,0 +1,106 @@
+{
+    "recordInfo": {
+        "loopType": 2,
+        "loopTimes": 1,
+        "circleDuration": 0,
+        "loopInterval": 0,
+        "loopDuration": 0,
+        "accelerateTimes": 1,
+        "accelerateTimesEx": 1,
+        "recordName": "神領-百里服-循環打怪",
+        "createTime": "2026-12-20 09:05:55",
+        "playOnBoot": false,
+        "rebootTiming": 0,
+        "closeTiming": 0,
+        "resolutionWidth": 0,
+        "resolutionHeight": 0,
+        "randomTouch": false,
+        "shortkey": 0,
+        "modifyKey": 0
+    },
+    "mergedRecords": [
+        {
+            "operations": [
+                {"timing": 0, "operationId": "PutMultiTouch", "points": [{"id": 81, "x": 18750, "y": 8085, "state": 1}]},
+                {"timing": 8, "operationId": "PutMultiTouch", "points": []},
+                {"timing": 64, "operationId": "PutMultiTouch", "points": [{"id": 81, "x": 18735, "y": 8085, "state": 0}]},
+                {"timing": 72, "operationId": "PutMultiTouch", "points": []},
+                {"timing": 128, "operationId": "PutMultiTouch", "points": [{"id": 81, "x": 18285, "y": 9015, "state": 1}]},
+                {"timing": 136, "operationId": "PutMultiTouch", "points": []},
+                {"timing": 192, "operationId": "PutMultiTouch", "points": [{"id": 81, "x": 18285, "y": 9015, "state": 0}]},
+                {"timing": 200, "operationId": "PutMultiTouch", "points": []}
+            ],
+            "recordInfo": {
+                "loopType": 0,
+                "loopTimes": 1,
+                "circleDuration": 250,
+                "loopInterval": 0,
+                "loopDuration": 0,
+                "accelerateTimes": 1,
+                "accelerateTimesEx": 1,
+                "recordName": "選怪→開始攻擊",
+                "createTime": "2026-12-19 05:23:41",
+                "playOnBoot": false,
+                "rebootTiming": 0,
+                "closeTiming": 0,
+                "resolutionWidth": 1280,
+                "resolutionHeight": 720,
+                "randomTouch": false,
+                "shortkey": 0,
+                "modifyKey": 0
+            }
+        },
+        {
+            "operations": [
+                {"timing": 0, "operationId": "PutMultiTouch", "points": [{"id": 85, "x": 18615, "y": 3614, "state": 1}]},
+                {"timing": 8, "operationId": "PutMultiTouch", "points": []},
+                {"timing": 64, "operationId": "PutMultiTouch", "points": [{"id": 85, "x": 18585, "y": 3600, "state": 0}]},
+                {"timing": 72, "operationId": "PutMultiTouch", "points": []}
+            ],
+            "recordInfo": {
+                "loopType": 0,
+                "loopTimes": 4,
+                "circleDuration": 125,
+                "loopInterval": 0,
+                "loopDuration": 0,
+                "accelerateTimes": 1,
+                "accelerateTimesEx": 1,
+                "recordName": "點選快捷第一格 (技能)",
+                "createTime": "2026-12-20 09:04:31",
+                "playOnBoot": false,
+                "rebootTiming": 0,
+                "closeTiming": 0,
+                "resolutionWidth": 1280,
+                "resolutionHeight": 720,
+                "randomTouch": false,
+                "shortkey": 0,
+                "modifyKey": 0
+            }
+        },
+        {
+            "operations": [
+                {"timing": 5, "operationId": "PutScancode", "code": 106, "down": true},
+                {"timing": 35, "operationId": "PutScancode", "code": 106, "down": false}
+            ],
+            "recordInfo": {
+                "loopType": 0,
+                "loopTimes": 1,
+                "circleDuration": 50,
+                "loopInterval": 0,
+                "loopDuration": 0,
+                "accelerateTimes": 1,
+                "accelerateTimesEx": 1,
+                "recordName": "按一下右 (掛機防呆)",
+                "createTime": "2026-12-20 09:01:36",
+                "playOnBoot": false,
+                "rebootTiming": 0,
+                "closeTiming": 0,
+                "resolutionWidth": 1280,
+                "resolutionHeight": 720,
+                "randomTouch": false,
+                "shortkey": 0,
+                "modifyKey": 0
+            }
+        }
+    ]
+}
