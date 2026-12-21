@@ -1,0 +1,227 @@
+// 實驗一：一鍵監聽「選中怪物」的狀態變動（免手動分兩步）
+// 把「物件、陣列（如 monsters）」與「時間/Buff 倒數」全部過濾掉
+
+(() => {
+  const getPrimitives = (obj, prefix = "", out = {}) => {
+    for (const [k, v] of Object.entries(obj || {})) {
+      if (['time', 'paintedAt', 'paintCount', 'x', 'y', 'actionAt', 'nextRecoverySeconds', 'remainingMs'].includes(k)) continue;
+      if (v === null || typeof v !== 'object') out[prefix + k] = v;
+      else if (!Array.isArray(v) && prefix.split('.').length < 3) getPrimitives(v, prefix + k + ".", out);
+    }
+    return out;
+  };
+
+  let prev = getPrimitives(window.tw212World.snapshot());
+  console.log("【乾淨版選怪監聽已啟動】現在請點選一隻怪物...");
+
+  const timer = setInterval(() => {
+    const curr = getPrimitives(window.tw212World.snapshot());
+    for (const k of new Set([...Object.keys(prev), ...Object.keys(curr)])) {
+      if (prev[k] !== curr[k]) console.log(`★ 選怪變動 [${k}]:`, prev[k], " ➔ ", curr[k]);
+    }
+    prev = curr;
+  }, 300);
+
+  setTimeout(() => { clearInterval(timer); console.log("【選怪監聽已結束】"); }, 15000);
+})();
+
+
+// 【人物目前狀態與座標】
+(() => {
+  const snap = window.tw212World.snapshot();
+  // 根據你的玩家 ID (snap.id) 從 players 陣列中精準鎖定自己，若無則取第 0 筆
+  const me = snap.state.players.find(p => p.id === snap.id) || snap.state.players[0];
+  const cam = snap.render.camera;
+
+  console.log("【人物目前狀態與座標】:", { id: me.id, name: me.name, x: me.x, y: me.y, hp: me.hp });
+
+  const nearestMobs = snap.state.monsters
+    .filter(m => (m.hp === undefined || m.hp > 0) && !m.dead)
+    .map(m => ({
+      name: m.name,
+      id: m.id,
+      mobX: Math.round(m.x),
+      mobY: Math.round(m.y),
+      // 以人物座標 (me.x, me.y) 計算實際距離
+      dist: Math.round(Math.hypot(m.x - me.x, m.y - me.y)),
+      // 換算成畫布上的螢幕點擊座標
+      screenX: Math.round(m.x - cam.x),
+      screenY: Math.round(m.y - cam.y)
+    }))
+    .sort((a, b) => a.dist - b.dist);
+
+  console.table(nearestMobs.slice(0, 5));
+})();
+
+
+// 更精簡的「人物座標＋最近怪物計算」程式碼
+// 有了 state.self，找最近怪物的程式碼可以精簡到極致
+(() => {
+  const snap = window.tw212World.snapshot();
+  const me = snap.state.self;
+  const cam = snap.render.camera;
+
+  const nearestMobs = snap.state.monsters
+    .filter(m => !m.dead && (m.hp === undefined || m.hp > 0))
+    .map(m => ({
+      name: m.name,
+      id: m.id,
+      dist: Math.round(Math.hypot(m.x - me.x, m.y - me.y)),
+      screenX: Math.round(m.x - cam.x),
+      screenY: Math.round(m.y - cam.y - 25) // 往上偏移 25px 瞄準怪物身體中央
+    }))
+    .sort((a, b) => a.dist - b.dist);
+
+  console.log(`【小喵喵】座標:(${Math.round(me.x)}, ${Math.round(me.y)}) HP:${me.hp}/${me.maxHp}`);
+  console.table(nearestMobs.slice(0, 5));
+})();
+
+
+
+// 展開 state 找出怪物陣列，並搜尋 Presence
+console.log({ state: window.tw212World.snapshot().state, camera: window.tw212World.snapshot().render.camera });
+
+
+// 測試「網頁端自動點擊最近怪物」（隨時可測）
+(() => {
+  const canvas = document.getElementById('scene');
+  const rect = canvas.getBoundingClientRect();
+  const snap = window.tw212World.snapshot();
+  const me = snap.state.self;
+  const cam = snap.render.camera;
+
+  // 找出距離小喵喵最近的一隻活怪
+  const target = snap.state.monsters
+    .filter(m => !m.dead && (m.hp === undefined || m.hp > 0))
+    .map(m => ({
+      name: m.name,
+      dist: Math.hypot(m.x - me.x, m.y - me.y),
+      canvasX: m.x - cam.x,
+      canvasY: m.y - cam.y - 25
+    }))
+    .filter(m => m.canvasX > 50 && m.canvasX < 1230 && m.canvasY > 50 && m.canvasY < 670)
+    .sort((a, b) => a.dist - b.dist)[0];
+
+  if (!target) return console.log("畫面內目前沒有怪物");
+
+  // 換算成瀏覽器視窗實際 Client 座標並發送觸控點擊
+  const clientX = rect.left + target.canvasX * (rect.width / canvas.width);
+  const clientY = rect.top + target.canvasY * (rect.height / canvas.height);
+
+  ['pointerdown', 'mousedown', 'pointerup', 'mouseup', 'click'].forEach(type => {
+    canvas.dispatchEvent(new PointerEvent(type, {
+      bubbles: true, cancelable: true, view: window,
+      clientX, clientY, pointerId: 1, pointerType: 'touch', isPrimary: true
+    }));
+  });
+
+  console.log(`已點擊最近怪物【${target.name}】 距離:${Math.round(target.dist)} 座標:(${Math.round(target.canvasX)}, ${Math.round(target.canvasY)})`);
+})();
+
+
+// 第一步：在「未選中任何怪物」時記錄基準狀態
+// 在畫面上沒有選中任何怪物（右上角或目標頭像框為空）時，貼上並執行這行指令
+window._beforeSnap = JSON.parse(JSON.stringify(window.tw212World.snapshot()));
+console.log("【步驟1完成】已記錄未選怪狀態，現在請在模擬器裡手動點選一隻怪物！");
+
+// 第二步：手動點選一隻怪物後，執行差異比對
+// 在模擬器畫面裡用滑鼠點選一隻野外怪物（讓怪物腳下出現選取光圈或顯示血條後），回到 Console 貼上並執行這段比對程式
+(() => {
+  const before = window._beforeSnap;
+  const after = JSON.parse(JSON.stringify(window.tw212World.snapshot()));
+  if (!before) return console.log("請先執行步驟1");
+
+  // 1. 比對最外層與 state.self 變動的欄位
+  const diffObj = (o1, o2, prefix = "") => {
+    const keys = new Set([...Object.keys(o1 || {}), ...Object.keys(o2 || {})]);
+    keys.forEach(k => {
+      if (['time', 'paintedAt', 'paintCount', 'camera', 'x', 'y', 'actionAt'].includes(k)) return;
+      const v1 = JSON.stringify(o1?.[k]);
+      const v2 = JSON.stringify(o2?.[k]);
+      if (v1 !== v2) console.log(`變動欄位 [${prefix}${k}]:`, o1?.[k], " ➔ ", o2?.[k]);
+    });
+  };
+
+  console.log("=== 頂層快照變動 ===");
+  diffObj(before, after, "snap.");
+  console.log("=== state 頂層變動 ===");
+  diffObj(before.state, after.state, "state.");
+  console.log("=== state.self 變動 ===");
+  diffObj(before.state.self, after.state.self, "self.");
+
+  // 2. 比對哪一隻怪物的內部屬性發生變化
+  after.state.monsters.forEach((mAfter, idx) => {
+    const mBefore = before.state.monsters[idx];
+    if (JSON.stringify(mBefore) !== JSON.stringify(mAfter)) {
+      console.log(`=== 怪物 [${mAfter.name} / ${mAfter.id}] 屬性變動 ===`);
+      diffObj(mBefore, mAfter, "monster.");
+    }
+  });
+})();
+
+// 已經抓到了！從你剛才的監聽結果中，我們已經精準鎖定選怪的核心欄位了：
+// • 選中目標欄位：render.player.targetId
+// • 未選怪時：null
+// • 選中怪物時：變成該怪物的 ID（例如 "1007-mob-78"）
+// 這代表我們完全不需要靠圖片辨識去確認「現在有沒有選到怪」，
+// 只要讀取 window.tw212World.snapshot().render.player.targetId，
+// 就能 100% 知道目前是否正在鎖定目標、以及鎖定的是哪一隻怪。
+
+
+// 查看傳送點模組與 state 裡的所有陣列
+// 印出 Tw212NativePortals1102 與 state 頂層的所有屬性（看看傳送點座標放在哪裡）
+console.log({ portalsMod: window.Tw212NativePortals1102, stateKeys: Object.keys(window.tw212World.snapshot().state) });
+
+// 「選怪、自動攻擊、傳送點保護區」底層邏輯全部看穿了！
+// 從搜尋結果的 phone-new301-client.js 以及遊戲畫面提示文字「請離開傳點保護區再攻擊」，我們已經掌握了所有核心機制：
+
+// 1. 選怪與攻擊的核心指令（phone-new301-client.js 第 738–798 行）
+
+// 看搜尋結果裡的這幾行明文程式碼：
+// • 選怪指令（第 741、795、1357 行）：
+// send('target', { targetId: monster.id })
+// （連模擬滑鼠點擊座標都不用！只要發送這條指令就能直接選中指定 ID 的怪物！）
+// • 普攻／自動攻擊指令（第 738、798 行）：
+// send('basic', { approach: true })
+// （發送這個指令後，角色會自動走過去並持續普通攻擊已選中的 targetId，直到怪物死亡！）
+// • 額外過濾條件（第 712、740 行）：
+// 遊戲本身判斷有效怪物的條件是 !m.dead && !m.returning（returning 代表怪物脫離仇恨正在跑回出生點，打不到也不該選）。
+
+
+
+// 1. 立即測試：單次直接鎖定最近怪物並發動攻擊（Console 貼上即測）
+// 這段測試指令完全不影響你背景掛著的在場驗證監聽器，它會找出離「人物」最近的
+// 一隻活怪（過濾掉死亡與脫戰跑回家的怪，且限制在 450 像素內避免跑太遠），
+// 直接發送 target 鎖定並發送 basic 開始自動普攻：
+
+(() => {
+  const snap = window.tw212World.snapshot();
+  const me = snap.state.self;
+
+  // 篩選條件：活著、未脫戰回原點、距離角色 450 像素以內（可自行加上 && m.name === "長矛摩斯" 指定怪名）
+  const target = snap.state.monsters
+    .filter(m => !m.dead && !m.returning && (m.hp === undefined || m.hp > 0))
+    .map(m => ({ ...m, dist: Math.hypot(m.x - me.x, m.y - me.y) }))
+    .filter(m => m.dist <= 450)
+    .sort((a, b) => a.dist - b.dist)[0];
+
+  if (!target) return console.log("450 像素範圍內目前沒有可攻擊的怪物");
+
+  // 1. 直接發送鎖定目標封包
+  window.tw212World.send('target', { targetId: target.id });
+  // 2. 直接發送自動靠近並普攻封包
+  window.tw212World.send('basic', { approach: true });
+
+  console.log(`已直接封包鎖定並攻擊：【${target.name}】(${target.id})，距離：${Math.round(target.dist)}`);
+})();
+
+
+
+// 2. 補充兩個進階控制細節（避開安全區 ＋ 掛機範圍限制）
+
+// 測試完單次鎖怪開打後，如果要做成穩定的連續自動打怪，
+// 只要加上這兩個條件就能完美避開你前面提到的限制：
+// • 設定「掛機錨點 (anchorX, anchorY)」：啟動打怪前先記下當下位置 const anchor = { x: me.x, y: me.y }，
+// 只鎖定距離錨點 350 像素內的怪物，這樣角色打完怪永遠不會越跑越遠誤闖傳送點保護區。
+// • 監聽「傳點保護區」警告自動回走：如果角色不小心站到傳送點附近並觸發系統提示"請離開傳點保護區再攻擊"，
+// 只要在 snap.state.events 偵測到該通知，就直接發送移動封包（或點擊畫面中心偏離傳送點的方向）走幾步即可。

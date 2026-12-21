@@ -1,0 +1,261 @@
+{
+    "operations": [
+        {
+            "timing": 0,
+            "operationId": "PutMultiTouch",
+            "points": [
+                {
+                    "id": 81,
+                    "x": 18750,
+                    "y": 8085,
+                    "state": 1
+                }
+            ]
+        },
+        {
+            "timing": 8,
+            "operationId": "PutMultiTouch",
+            "points": []
+        },
+        {
+            "timing": 64,
+            "operationId": "PutMultiTouch",
+            "points": [
+                {
+                    "id": 81,
+                    "x": 18735,
+                    "y": 8085,
+                    "state": 0
+                }
+            ]
+        },
+        {
+            "timing": 72,
+            "operationId": "PutMultiTouch",
+            "points": []
+        },
+        {
+            "timing": 128,
+            "operationId": "PutMultiTouch",
+            "points": [
+                {
+                    "id": 81,
+                    "x": 18285,
+                    "y": 9015,
+                    "state": 1
+                }
+            ]
+        },
+        {
+            "timing": 136,
+            "operationId": "PutMultiTouch",
+            "points": []
+        },
+        {
+            "timing": 192,
+            "operationId": "PutMultiTouch",
+            "points": [
+                {
+                    "id": 81,
+                    "x": 18285,
+                    "y": 9015,
+                    "state": 0
+                }
+            ]
+        },
+        {
+            "timing": 200,
+            "operationId": "PutMultiTouch",
+            "points": []
+        },
+        {
+            "timing": 256,
+            "operationId": "PutMultiTouch",
+            "points": [
+                {
+                    "id": 81,
+                    "x": 18615,
+                    "y": 3600,
+                    "state": 1
+                }
+            ]
+        },
+        {
+            "timing": 264,
+            "operationId": "PutMultiTouch",
+            "points": []
+        },
+        {
+            "timing": 320,
+            "operationId": "PutMultiTouch",
+            "points": [
+                {
+                    "id": 81,
+                    "x": 18600,
+                    "y": 3614,
+                    "state": 0
+                }
+            ]
+        },
+        {
+            "timing": 328,
+            "operationId": "PutMultiTouch",
+            "points": []
+        },
+        {
+            "timing": 384,
+            "operationId": "PutMultiTouch",
+            "points": [
+                {
+                    "id": 81,
+                    "x": 18615,
+                    "y": 3585,
+                    "state": 1
+                }
+            ]
+        },
+        {
+            "timing": 393,
+            "operationId": "PutMultiTouch",
+            "points": []
+        },
+        {
+            "timing": 449,
+            "operationId": "PutMultiTouch",
+            "points": [
+                {
+                    "id": 81,
+                    "x": 18600,
+                    "y": 3614,
+                    "state": 0
+                }
+            ]
+        },
+        {
+            "timing": 456,
+            "operationId": "PutMultiTouch",
+            "points": []
+        },
+        {
+            "timing": 512,
+            "operationId": "PutMultiTouch",
+            "points": [
+                {
+                    "id": 81,
+                    "x": 18585,
+                    "y": 3614,
+                    "state": 1
+                }
+            ]
+        },
+        {
+            "timing": 520,
+            "operationId": "PutMultiTouch",
+            "points": []
+        },
+        {
+            "timing": 576,
+            "operationId": "PutMultiTouch",
+            "points": [
+                {
+                    "id": 81,
+                    "x": 18615,
+                    "y": 3614,
+                    "state": 0
+                }
+            ]
+        },
+        {
+            "timing": 584,
+            "operationId": "PutMultiTouch",
+            "points": []
+        },
+        {
+            "timing": 640,
+            "operationId": "PutMultiTouch",
+            "points": [
+                {
+                    "id": 81,
+                    "x": 18600,
+                    "y": 3585,
+                    "state": 1
+                }
+            ]
+        },
+        {
+            "timing": 642,
+            "operationId": "PutMultiTouch",
+            "points": []
+        },
+        {
+            "timing": 704,
+            "operationId": "PutMultiTouch",
+            "points": [
+                {
+                    "id": 81,
+                    "x": 18600,
+                    "y": 3614,
+                    "state": 0
+                }
+            ]
+        },
+        {
+            "timing": 708,
+            "operationId": "PutMultiTouch",
+            "points": []
+        },
+        {
+            "timing": 768,
+            "operationId": "PutMultiTouch",
+            "points": [
+                {
+                    "id": 81,
+                    "x": 18585,
+                    "y": 3585,
+                    "state": 1
+                }
+            ]
+        },
+        {
+            "timing": 774,
+            "operationId": "PutMultiTouch",
+            "points": []
+        },
+        {
+            "timing": 832,
+            "operationId": "PutMultiTouch",
+            "points": [
+                {
+                    "id": 81,
+                    "x": 18600,
+                    "y": 3585,
+                    "state": 0
+                }
+            ]
+        },
+        {
+            "timing": 839,
+            "operationId": "PutMultiTouch",
+            "points": []
+        }
+    ],
+    "recordInfo": {
+        "loopType": 2,
+        "loopTimes": 1,
+        "circleDuration": 889,
+        "loopInterval": 0,
+        "loopDuration": 0,
+        "accelerateTimes": 1,
+        "accelerateTimesEx": 1,
+        "recordName": "",
+        "createTime": "2026-12-19 05:23:41",
+        "playOnBoot": false,
+        "rebootTiming": 0,
+        "closeTiming": 0,
+        "resolutionWidth": 1280,
+        "resolutionHeight": 720,
+        "randomTouch": false,
+        "shortkey": 0,
+        "modifyKey": 0
+    }
+}
