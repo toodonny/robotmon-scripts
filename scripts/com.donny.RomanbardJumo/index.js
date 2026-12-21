@@ -603,16 +603,37 @@ function noADPlay() {
 function checkStageStuck() {
 	if (!config.isRunning) return false;
 	if (afterRebirthSW == 1) return false; // 已經在補升排隊中就不重複觸發
-	if (DAY <= 0) return false;            // 排除畫面被特效擋住讀成 -1 的干擾
 
-	// 1. 若關卡有正常往前推進（排除單次OCR誤判暴增超過500關）
+	if (DAY <= 0) {
+		lastDayProgressTime += 2000; // 畫面被遮擋期間順延計時，避免誤判卡關
+		return false;
+	}
+
+	// 情況 A：正常往前推進（每次推進幅度在 500 關以內）
 	if (DAY > maxStageDay && (maxStageDay === 0 || (DAY - maxStageDay) < 500)) {
 		maxStageDay = DAY;
+		candidateStageDay = 0;
 		lastDayProgressTime = Date.now();
 		return false;
 	}
 
-	// 2. 若最高關卡停留在原地超過 3 分鐘 (180,000 毫秒)，判定為升級未完成或卡關
+	// 情況 B：解決死循環核心！若讀到的關卡比 maxStageDay 高出 500 以上
+	if (DAY >= maxStageDay + 500) {
+		// 如果連續兩次讀到的高關卡數值相近（誤差在 100 關內），代表不是單次誤判，而是之前 maxStageDay 抓太低！
+		if (candidateStageDay > 0 && Math.abs(DAY - candidateStageDay) < 100) {
+			console.log('【關卡校正】連續確認真實關卡為 DAY ' + DAY + '，自動修正 maxStageDay（原誤判為 ' + maxStageDay + '）');
+			maxStageDay = DAY;
+			candidateStageDay = 0;
+			lastDayProgressTime = Date.now();
+			return false;
+		} else {
+			// 第一次讀到暴增關卡，先記下來等下一輪確認
+			candidateStageDay = DAY;
+			return false;
+		}
+	}
+
+	// 情況 C：若最高關卡停留在原地超過 3 分鐘 (180,000 毫秒)，判定為升級未完成或卡關
 	if ((Date.now() - lastDayProgressTime) >= 180000) {
 		console.log('【異常偵測】最高關卡停留在 DAY ' + maxStageDay + ' 已達 3 分鐘，觸發 afterRebirthSW = 1 進行補升！');
 		afterRebirthSW = 1;
@@ -1333,6 +1354,7 @@ function setFirstTimer() {   //預設值設定 - 時間相關
 	INTERVAL_2_MIN = 1 * 60 * 1000; // 120,000 毫秒
 
 	maxStageDay = 0;                  // 記錄本輪最高推進關卡
+	candidateStageDay = 0;            // 【新增】暫存疑似大幅跳躍的新關卡
 	lastDayProgressTime = Date.now(); // 記錄最後一次關卡往前推進的時間
 
 }
