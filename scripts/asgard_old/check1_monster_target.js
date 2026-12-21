@@ -57,6 +57,7 @@
 // 就能立刻確認 v4 監聽器與先前存下的捕捉紀錄是否都還在
 console.log({ eventHandler: !!window._presenceEventHandler, observer: !!window._presenceObserver, logCount: (window._captchaLogs || []).length });
 console.table((window._captchaLogs || []).map(({ time, ans, codes }) => ({ time, ans, codes: codes.join(', ') })));
+({ href: location.href, hasHandler: !!window._presenceEventHandler, hasObserver: !!window._presenceObserver, logs: window._captchaLogs })
 
 // • eventHandler: true 且 observer: true：代表雙通道 v4 監聽器仍正常待命，不用重貼。
 // • 若其中任一項顯示 false：代表頁面曾經重載過，把上一版的 v4 監聽器整段重新貼上即可。
@@ -625,3 +626,37 @@ console.log({ portalsMod: window.Tw212NativePortals1102, stateKeys: Object.keys(
 
   runNext();
 })();
+
+
+// 動手寫 .ps1 之前，先在 DevTools Console 跑一段「環境指紋」檢查，
+// 把目標 window 的完整網址、是否為跨網域 iframe、以及是否藏有同源 
+// about:blank 子 frame 一次印出來，再讓 .ps1 固定用 location.href 
+// 精準比對 executionContext，就能一次對齊、不用反覆除錯。
+// 1. 動手寫 .ps1 前，先在 DevTools Console 確認 4 個身分欄位
+// 把下拉選單切到「手動貼腳本確定會動」的那一層，直接執行這一行：
+({
+  href: location.href,
+  origin: location.origin,
+  isTop: window === window.top,
+  childFrames: [...document.querySelectorAll('iframe')].map(f => f.src || '(empty/about:blank)'),
+  hasTargetDom: !!document.getElementById('目標元素ID')
+})
+
+
+// • isTop: false：代表目標在子 iframe 裡，.ps1 必須走 /json/version browser WebSocket 搭配 Target.setAutoAttach（flatten = $true）附掛子 target，不能只連外層 page。
+// • childFrames 裡出現 (empty/about:blank)：代表同一個 origin 底下藏了繼承權限的空子 frame，CDP 吐出的第一個 isDefault context 很可能是錯的，絕對不能抓第一個就跳出。
+// • href 的獨特關鍵字：挑一段只有目標頁面才有的路徑片段（例如 tw212-world-phone），當作 .ps1 唯一認定的指紋。
+// • hasTargetDom: true：確認目標 DOM 真的住在這一層，不是再往下一層的 window.frames 裡。
+
+// 2. 寫 .ps1 時直接套用的 4 條固定規則
+
+// 1. 入口一律連 /json/version 的 browser WebSocket：不要連 /json 裡單一分頁的 webSocketDebuggerUrl，這樣一開始就能和 chrome://inspect 共存、隨時並排對照。
+// 2. 用 location.href 篩選 executionContext，不盲抓第一個 isDefault：收集所有 isDefault = $true 且 origin 相符的候選 contextId，逐一評估 location.href，只選中符合目標網址關鍵字的那一個。
+// 3. 在被注入的 .js 開頭回傳環境指紋：讓 Runtime.evaluate（帶 returnByValue = $true）直接回傳 href、關鍵監聽器布林值與目標 DOM 是否存在，啟動當下 1 秒內就能確認有沒有掛對 window。
+// 4. 腳本本身做成可重複注入（冪等）：初始化時先清掉前一次掛載的 eventHandler 與 observer，這樣測試期間就算重複跑 .ps1，也不會疊加多份監聽器互相搶狀態。
+
+// 3. 驗證時只留一份注入
+
+// • 第一次測試 .ps1 時，DevTools Console 保持停在對應的下拉選單層級當「唯讀監視器」，不要同時手動貼第二份 .js。
+// • 只要在 Console 查 window 上的旗標回傳 true，就代表 .ps1 與 DevTools 已經落在同一個執行環境裡，接下來可以直接關掉 DevTools 掛機。
+// 如果你想把這套檢查流程留作以後新專案的公版，我可以幫你整理成一份 通用的 .ps1 注入範本（只要填網址關鍵字與 .js 檔名就能直接套用）。
