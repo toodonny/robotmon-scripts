@@ -660,3 +660,75 @@ console.log({ portalsMod: window.Tw212NativePortals1102, stateKeys: Object.keys(
 // • 第一次測試 .ps1 時，DevTools Console 保持停在對應的下拉選單層級當「唯讀監視器」，不要同時手動貼第二份 .js。
 // • 只要在 Console 查 window 上的旗標回傳 true，就代表 .ps1 與 DevTools 已經落在同一個執行環境裡，接下來可以直接關掉 DevTools 掛機。
 // 如果你想把這套檢查流程留作以後新專案的公版，我可以幫你整理成一份 通用的 .ps1 注入範本（只要填網址關鍵字與 .js 檔名就能直接套用）。
+
+
+
+// 快捷鍵觸發
+// 直接抓出 #1 可見快捷格並觸發一次（順便看外層委派了哪個事件）
+(() => {
+  const btn = [...document.querySelectorAll('[data-slot-index="0"]')]
+    .find(el => el.getBoundingClientRect().width > 0);
+  if (!btn) {
+    console.warn('找不到可見的 data-slot-index="0"');
+    return;
+  }
+
+  let p = btn.parentElement;
+  for (let i = 1; i <= 4 && p; i++, p = p.parentElement) {
+    const evs = Object.keys(getEventListeners(p));
+    if (evs.length) console.log(`外層 ${i}:`, p.tagName, p.className, evs);
+  }
+
+  const origWsSend = WebSocket.prototype.send;
+  WebSocket.prototype.send = function (data) {
+    if (typeof data === 'string' && !data.includes('"keepalive"')) {
+      console.log('[前端轉出的 WS 封包]', data);
+    }
+    return origWsSend.call(this, data);
+  };
+
+  btn.click();
+
+  setTimeout(() => {
+    WebSocket.prototype.send = origWsSend;
+  }, 800);
+})();
+
+
+//快捷鍵換裝備 #5
+(() => {
+  const skillBtn = [...document.querySelectorAll('[data-slot-index="0"]')]
+    .find(el => el.getBoundingClientRect().width > 0);
+  const container = skillBtn?.parentElement;
+  if (!container) {
+    console.warn('找不到可見快捷格的外層 DIV');
+    return;
+  }
+
+  const listeners = getEventListeners(container);
+  for (const ev of ['click', 'pointerdown']) {
+    console.log(`=== 外層 DIV [${ev}]（共 ${(listeners[ev] || []).length} 筆）===`);
+    (listeners[ev] || []).forEach((item, i) => {
+      console.log(`#${i}:`, item.listener.toString());
+    });
+  }
+
+  // 順便對可見的裝備格（主列第 6 格：slotIndex="5"）做一次 .click() 觀察轉出的封包
+  const equipBtn = [...document.querySelectorAll('[data-slot-index="5"]')]
+    .find(el => el.getBoundingClientRect().width > 0);
+  if (!equipBtn) return;
+
+  console.log('=== 測試觸發裝備格 ===', { ...equipBtn.dataset });
+  const origWsSend = WebSocket.prototype.send;
+  WebSocket.prototype.send = function (data) {
+    if (typeof data === 'string' && !data.includes('"keepalive"')) {
+      console.log('[裝備格轉出的 WS 封包]', data);
+    }
+    return origWsSend.call(this, data);
+  };
+
+  equipBtn.click();
+  setTimeout(() => {
+    WebSocket.prototype.send = origWsSend;
+  }, 800);
+})();
